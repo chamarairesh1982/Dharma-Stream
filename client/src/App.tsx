@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 // Pages
 import Home from "@/pages/Home";
@@ -19,12 +20,19 @@ import NotFound from "@/pages/not-found";
 function Router() {
   return (
     <Switch>
-      {/* Public Routes */}
+      {/* Sinhala Routes (Default) */}
       <Route path="/" component={Home} />
       <Route path="/sermons" component={SermonList} />
       <Route path="/sermons/:slug" component={SermonDetail} />
       <Route path="/articles" component={Articles} />
       <Route path="/articles/:slug" component={ArticleDetail} />
+
+      {/* English Routes */}
+      <Route path="/en" component={Home} />
+      <Route path="/en/sermons" component={SermonList} />
+      <Route path="/en/sermons/:slug" component={SermonDetail} />
+      <Route path="/en/articles" component={Articles} />
+      <Route path="/en/articles/:slug" component={ArticleDetail} />
 
       {/* Admin Routes */}
       <Route path="/admin/login" component={AdminLogin} />
@@ -39,20 +47,18 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="flex flex-col min-h-screen font-sans bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
-          {/* Global Navigation - Conditionally rendered or always present */}
-          {/* You might want to hide nav on login page, but for now simple is good */}
-          <Navigation />
-          
-          <main className="flex-grow">
-            <Router />
-          </main>
-          
-          <Footer />
-          <Toaster />
-        </div>
-      </TooltipProvider>
+      <LanguageProvider>
+        <TooltipProvider>
+          <div className="flex flex-col min-h-screen font-sans bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+            <Navigation />
+            <main className="flex-grow">
+              <Router />
+            </main>
+            <Footer />
+            <Toaster />
+          </div>
+        </TooltipProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

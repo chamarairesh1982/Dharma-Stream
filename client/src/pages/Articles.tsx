@@ -1,9 +1,12 @@
 import { useArticles } from "@/hooks/use-articles";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Loader2, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Articles() {
   const { data: articles, isLoading } = useArticles();
+  const { language } = useLanguage();
+  const [location] = useLocation();
 
   return (
     <div className="min-h-screen pt-32 pb-20">
@@ -20,8 +23,10 @@ export default function Articles() {
             </div>
           ) : (
             <div className="space-y-8">
-              {articles?.map((article) => (
-                <Link key={article.id} href={`/articles/${article.slug}`} className="group block bg-card p-8 rounded-2xl shadow-sm border border-border/50 hover:shadow-md hover:border-primary/20 transition-all">
+              {articles?.map((article) => {
+                const prefix = language === "en" ? "/en" : "";
+                return (
+                <Link key={article.id} href={`${prefix}/articles/${article.slug}`} className="group block bg-card p-8 rounded-2xl shadow-sm border border-border/50 hover:shadow-md hover:border-primary/20 transition-all">
                   <div className="flex flex-col md:flex-row gap-6 md:items-center justify-between">
                     <div>
                       <h2 className="text-2xl font-bold font-display group-hover:text-primary transition-colors mb-2">
@@ -44,10 +49,11 @@ export default function Articles() {
                     </div>
                   </div>
                 </Link>
-              ))}
+              );
+              })}
 
               {articles?.length === 0 && (
-                 <p className="text-center text-muted-foreground py-12">No articles found.</p>
+                 <p className="text-center text-muted-foreground py-12">{language === "en" ? "No articles found." : "ලිපි නොමැත."}</p>
               )}
             </div>
           )}

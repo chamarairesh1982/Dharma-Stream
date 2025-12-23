@@ -1,0 +1,153 @@
+You are working inside my existing Replit Next.js (App Router) project. The site has /articles and bilingual Sinhala/English UI, but:
+
+/articles is missing/blank/broken on my deployed Replit URL
+
+Sinhala/English toggle does not work correctly (it does not change URL/content consistently)
+
+Goal
+
+Make /articles fully working and make language switching reliable and SEO-friendly.
+
+Required approach
+
+Next.js App Router + TypeScript + Tailwind.
+
+All filesystem reading (fs) must run ONLY on the server (no "use client" in pages that call fs).
+
+Ensure Replit uses Node runtime for server pages that use fs.
+
+Implement a clean bilingual routing strategy using URL prefix:
+
+Sinhala as default: / and /sermons/... and /articles render Sinhala UI/content
+
+English version uses /en prefix:
+
+/en
+
+/en/sermons/...
+
+/en/articles
+
+The language toggle must:
+
+switch URL between non-prefixed (Sinhala) and /en (English)
+
+keep the same page path when possible (e.g. /articles <-> /en/articles, /sermons/abc <-> /en/sermons/abc)
+
+store preference in cookie lang as si or en (but URL is source of truth)
+
+Part A — Fix /articles
+
+Locate current /articles implementation.
+
+If it’s blank, identify the cause (common causes: fs used in client component, missing runtime, wrong content folder path, missing content, MDX config).
+
+Implement these fixes:
+
+export const runtime = "nodejs"; in pages that read from disk
+
+Create content/articles/ and seed at least 3 demo articles:
+
+2 Sinhala articles (or Sinhala intro pages)
+
+1 English article under English routing (see Part B)
+
+Create lib/articles.ts server-only module:
+
+reads MDX files from content/articles/ and returns metadata: slug, title, date, language, excerpt
+
+handle missing folder gracefully (return empty array)
+
+Implement /articles page:
+
+list only Sinhala articles (language=si)
+
+show a beautiful empty state if none exist
+
+Implement /en/articles page:
+
+list only English articles (language=en)
+
+Implement article detail pages:
+
+/articles/[slug] for Sinhala articles
+
+/en/articles/[slug] for English articles
+
+show 404 if slug exists but wrong language
+
+Add search (simple) using query param ?q=; filter title/excerpt client-side, but list data fetched server-side.
+
+Part B — Fix Sinhala/English toggle everywhere
+
+Implement a LanguageSwitcher component (client component) that:
+
+uses usePathname() and useRouter()
+
+if current path starts with /en, toggling goes to Sinhala version by removing /en
+
+otherwise toggling goes to English by adding /en prefix
+
+preserve the rest of the path and query string
+
+set cookie lang=si|en for 1 year
+
+Ensure header shows toggle and it works on:
+
+Home
+
+Sermon list/detail
+
+Articles list/detail
+
+Add middleware (optional but preferred):
+
+If user visits / and has cookie lang=en, redirect to /en (only on root path).
+
+Do NOT redirect if user explicitly uses Sinhala URLs.
+
+Ensure navigation links respect the current language:
+
+In English pages, link to /en/articles, /en/sermons, etc.
+
+In Sinhala pages, link to /articles, /sermons, etc.
+
+Part C — SEO + stability requirements
+
+Add <html lang="si"> on Sinhala routes and <html lang="en"> on English routes using layout files:
+
+app/layout.tsx for Sinhala
+
+app/en/layout.tsx for English
+
+Add canonical URLs:
+
+Sinhala pages canonical without /en
+
+English pages canonical with /en
+
+Add a clear error UI:
+
+app/not-found.tsx nice design
+
+prevent “blank page” by showing a visible error boundary or fallback when data is empty
+
+Deliverables
+
+Working /articles and /en/articles pages with seeded content
+
+Working language toggle that changes URL and content correctly
+
+Clean file structure and README update describing how bilingual routing works
+
+Now implement the changes directly in the repo:
+
+edit/create necessary files
+
+seed demo content
+
+verify build runs with npm run dev
+
+ensure no console errors.
+
+IMPORTANT: Do not scrape any external sites. Only seed demo content locally.

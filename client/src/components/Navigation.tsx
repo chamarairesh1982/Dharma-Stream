@@ -1,13 +1,16 @@
 import { Link, useLocation } from "wouter";
-import { Search, Menu, X, Globe, LogIn } from "lucide-react";
+import { Search, Menu, X, LogIn } from "lucide-react";
 import { useState, useEffect } from "react";
 import { clsx } from "clsx";
 import { motion, AnimatePresence } from "framer-motion";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
+  const { language } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -15,11 +18,11 @@ export function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const prefix = language === "en" ? "/en" : "";
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/sermons", label: "Sermons" },
-    { href: "/articles", label: "Articles" },
-    { href: "/about", label: "About" },
+    { href: `${prefix}/`, label: language === "en" ? "Home" : "ගෙදර" },
+    { href: `${prefix}/sermons`, label: language === "en" ? "Sermons" : "දේශන" },
+    { href: `${prefix}/articles`, label: language === "en" ? "Articles" : "ලිපි" },
   ];
 
   return (
@@ -34,7 +37,7 @@ export function Navigation() {
       >
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
+          <Link href={language === "en" ? "/en" : "/"} className="flex items-center gap-2 group">
             <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
               {/* Abstract Dhamma Wheel or Lotus icon */}
               <svg className="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -71,9 +74,7 @@ export function Navigation() {
             <button className="p-2 text-muted-foreground hover:text-primary transition-colors rounded-full hover:bg-secondary/50">
               <Search className="w-5 h-5" />
             </button>
-            <button className="p-2 text-muted-foreground hover:text-primary transition-colors rounded-full hover:bg-secondary/50 hidden sm:block">
-              <Globe className="w-5 h-5" />
-            </button>
+            <LanguageSwitcher />
             
             {/* Admin Link (Subtle) */}
             <Link href="/admin/login" className="p-2 text-muted-foreground/50 hover:text-primary transition-colors rounded-full hover:bg-secondary/50 hidden md:block">

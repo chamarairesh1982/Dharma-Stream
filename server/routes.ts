@@ -227,7 +227,19 @@ async function seedDatabase() {
       {
         slug: "four-noble-truths",
         title: "The Four Noble Truths",
-        content: "# The Four Noble Truths\n\n1. Dukkha\n2. Samudaya\n3. Nirodha\n4. Magga",
+        content: "# The Four Noble Truths\n\nThe Four Noble Truths form the foundation of Buddhist teachings. They explain the nature of suffering and the path to liberation.\n\n## 1. Dukkha (Suffering)\nThe truth of suffering states that suffering exists. This includes physical pain, mental anguish, and unsatisfactoriness.\n\n## 2. Samudaya (Origin)\nSuffering has causes - primarily craving, attachment, and ignorance.\n\n## 3. Nirodha (Cessation)\nThere is an end to suffering through the cessation of craving and attachment.\n\n## 4. Magga (Path)\nThere is a path leading to the cessation of suffering - the Noble Eightfold Path.",
+        sourceUrl: "Manual"
+      },
+      {
+        slug: "noble-eightfold-path",
+        title: "The Noble Eightfold Path",
+        content: "# The Noble Eightfold Path\n\nThe Noble Eightfold Path is the practical guide to ending suffering and achieving enlightenment.\n\n## Right View\nUnderstanding the Four Noble Truths and the nature of reality.\n\n## Right Intention\nCultivating thoughts of renunciation, goodwill, and harmlessness.\n\n## Right Speech\nSpeaking truthfully, avoiding slander, gossip, and harsh words.\n\n## Right Action\nAvoiding killing, stealing, sexual misconduct, intoxication, and other harmful behaviors.\n\n## Right Livelihood\nEarning one's living in a way that does not harm others.\n\n## Right Effort\nCultivating wholesome states of mind and abandoning unwholesome ones.\n\n## Right Mindfulness\nMaintaining awareness of body, feelings, mind, and mental phenomena.\n\n## Right Concentration\nDeveloping deep states of mental focus and meditative absorption.",
+        sourceUrl: "Manual"
+      },
+      {
+        slug: "introduction-to-meditation",
+        title: "Introduction to Meditation",
+        content: "# Getting Started with Buddhist Meditation\n\nMeditation is a core practice in Buddhism for developing mindfulness, compassion, and insight.\n\n## Beginner Meditation Techniques\n\n### Breath Awareness\nFocus your attention on the natural flow of your breath. Notice the sensation of breathing without trying to control it.\n\n### Loving-Kindness Meditation\nCultivate compassion by directing loving-kindness towards yourself and others.\n\n### Body Scan\nSlowly move your attention through different parts of your body, observing sensations without judgment.\n\n## Getting Started\n\n1. Find a quiet place to sit comfortably\n2. Set a timer for 10-20 minutes\n3. Sit with your spine straight but not rigid\n4. Close your eyes gently\n5. Focus on your chosen meditation object\n6. When your mind wanders, gently return attention\n7. Practice regularly for best results",
         sourceUrl: "Manual"
       }
     ];
