@@ -1,0 +1,209 @@
+Build a production-ready bilingual Buddhist sermon website (Sinhala + English) with modern UX, fast performance, SEO, and an easy admin workflow. The site is inspired by https://sadaham-deshana.com/
+ but must look and feel significantly better (premium, modern, clean). The English section should support importing articles from https://puredhamma.net/
+ ONLY if the admin confirms they have permission; otherwise provide “Link-out mode” (do not scrape without permission).
+
+1) Tech stack (must implement)
+
+Next.js (App Router) + TypeScript
+
+Tailwind CSS
+
+Content stored in MDX files inside the repo (simple + cheap) + a small admin UI for uploads
+
+Optional: SQLite (via Prisma) only if needed for search indexing; otherwise keep it file-based
+
+Full responsive design, excellent typography for Sinhala + English
+
+Use a Sinhala-friendly font setup (allow setting a custom Sinhala font via CSS variable)
+
+2) Core content model (must implement)
+
+Create data types and pages for:
+
+Sermon (Deshana)
+
+id/slug
+
+title_si, title_en (English optional)
+
+monk/speaker
+
+series (optional)
+
+categories/tags
+
+date
+
+audio_url (mp3) OR embed_url (YouTube) OR both
+
+transcript_si (Sinhala text, rich)
+
+transcript_en (optional)
+
+duration (optional)
+
+featured_image (optional)
+
+Article (English learning pages)
+
+slug
+
+title
+
+content (MDX)
+
+source (manual / imported / external link)
+
+canonical_url (if linking out)
+
+3) Pages & UX (must implement)
+
+Home page:
+
+Featured sermon hero with big Play button
+
+“Latest Sermons” list with search and filters (speaker, tag, date)
+
+“Start Here” section for new listeners
+
+Sermon listing page:
+
+Filter chips + search bar
+
+Sort (Newest, Oldest, Most Popular placeholder)
+
+Sermon detail page (MOST IMPORTANT):
+
+Beautiful audio player (play/pause, seek, speed 0.75–2x, skip ±10s)
+
+If YouTube embed exists, show a toggle: Audio Player / Video
+
+Transcript with:
+
+paragraph spacing optimized for Sinhala
+
+“Font size” controls
+
+“Copy” button for selected text
+
+Reading mode toggle (wide/narrow)
+
+Share buttons + copy link
+
+Related sermons (same speaker/tag)
+
+English section:
+
+/en page listing English articles with search
+
+Article page with clean reading typography
+
+About, Contact, Privacy pages
+
+Global header:
+
+Language switch (සිංහල / English)
+
+Search
+
+Footer:
+
+Social links (YouTube, Facebook etc.) and “Listen on YouTube” section
+
+4) Admin workflow (must implement)
+
+Create a simple /admin page protected by a password stored in env var:
+
+Upload a new sermon:
+
+form fields + upload audio file OR paste YouTube link
+
+paste Sinhala transcript (rich text area)
+
+generates an MDX/JSON entry saved in repo folder /content/sermons/
+
+Upload an English article (MDX editor) saved in /content/articles/
+
+Media handling:
+
+store uploaded audio in /public/audio/ (for demo) with clear note: for real hosting use S3/R2 later
+
+Validation:
+
+require Sinhala title + at least one of audio_url / embed_url
+
+slug auto-generation and uniqueness check
+
+5) Importer for puredhamma.net (permission-gated)
+
+Implement an admin tool: “Import English Articles”
+
+First screen: checkbox “I have permission to import content from puredhamma.net”
+
+If NOT checked: only allow saving external links (title + url) and render them as link-out cards.
+
+If checked: allow importing by:
+
+providing a list of URLs
+
+fetch HTML server-side
+
+convert to Markdown/MDX (use a HTML-to-markdown library)
+
+save into /content/articles/ with source=imported and store original URL as canonical_url
+
+Must include rate limiting and polite fetching (small delay between requests).
+
+If fetching fails, show error per URL, do not crash.
+
+6) Search & SEO (must implement)
+
+Full-text search across sermon titles + transcripts (Sinhala) and English articles
+
+If no DB: implement lightweight client-side index (e.g., MiniSearch/Fuse)
+
+SEO:
+
+proper meta tags, OpenGraph, Twitter cards
+
+JSON-LD structured data for sermons
+
+sitemap.xml and robots.txt
+
+Performance:
+
+image optimization, lazy loading, avoid heavy JS
+
+Lighthouse-friendly
+
+7) Design requirements (must implement)
+
+“World best web designer” style: calm, spiritual, modern, not cluttered
+
+Use spacing, cards, subtle shadows, and excellent type scale
+
+Dark mode + light mode
+
+Accessibility:
+
+keyboard navigable audio player
+
+good contrast
+
+focus states
+
+8) Deliverables
+
+Working app with seeded demo content (at least 5 sermons with Sinhala transcript + 3 English articles)
+
+Clear README:
+
+how to run
+
+how to use /admin
+
+how to add content
+
+how the importer works + permission warning
+
+Start by generating the file structure, then implement pages, then admin, then importer, then polish UI.
