@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { insertSermonSchema, type Sermon } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,18 +16,19 @@ interface SermonFormProps {
 }
 
 export function SermonForm({ sermon, isPending, onSubmit, onClose }: SermonFormProps) {
-  const schema = insertSermonSchema.pick({
-    titleSi: true,
-    titleEn: true,
-    monk: true,
-    date: true,
-    category: true,
-    audioUrl: true,
-    youtubeUrl: true,
-    transcriptSi: true,
-    transcriptEn: true,
-    duration: true,
-    slug: true,
+  const schema = z.object({
+    titleSi: z.string().min(1, "Sinhala title is required"),
+    titleEn: z.string().optional().default(""),
+    monk: z.string().min(1, "Monk name is required"),
+    date: z.string().min(1, "Date is required"),
+    category: z.string().optional().default(""),
+    series: z.string().optional().default(""),
+    audioUrl: z.string().optional().default(""),
+    youtubeUrl: z.string().optional().default(""),
+    transcriptSi: z.string().optional().default(""),
+    transcriptEn: z.string().optional().default(""),
+    duration: z.string().optional().default(""),
+    slug: z.string().min(1, "Slug is required"),
   });
 
   const form = useForm({
@@ -44,6 +45,7 @@ export function SermonForm({ sermon, isPending, onSubmit, onClose }: SermonFormP
       transcriptEn: "",
       duration: "",
       slug: "",
+      series: "",
     },
   });
 
@@ -170,19 +172,34 @@ export function SermonForm({ sermon, isPending, onSubmit, onClose }: SermonFormP
         />
       </div>
 
-      <FormField
-        control={form.control}
-        name="slug"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>Slug</FormLabel>
-            <FormControl>
-              <Input placeholder="slug-for-url" {...field} />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          control={form.control}
+          name="slug"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Slug</FormLabel>
+              <FormControl>
+                <Input placeholder="slug-for-url" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="series"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Series</FormLabel>
+              <FormControl>
+                <Input placeholder="Series name (optional)" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </div>
 
       <FormField
         control={form.control}

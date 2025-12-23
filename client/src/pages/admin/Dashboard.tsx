@@ -43,9 +43,9 @@ export default function AdminDashboard() {
       await createMutation.mutateAsync(data);
       toast({ title: "Success", description: "Sermon created successfully" });
       setIsCreateOpen(false);
-      refetch();
-    } catch (err) {
-      toast({ title: "Error", description: "Failed to create sermon", variant: "destructive" });
+      await refetch();
+    } catch (err: any) {
+      toast({ title: "Error", description: err?.message || "Failed to create sermon", variant: "destructive" });
     }
   };
 
@@ -56,9 +56,9 @@ export default function AdminDashboard() {
       toast({ title: "Success", description: "Sermon updated successfully" });
       setIsEditOpen(false);
       setEditingSermon(null);
-      refetch();
-    } catch (err) {
-      toast({ title: "Error", description: "Failed to update sermon", variant: "destructive" });
+      await refetch();
+    } catch (err: any) {
+      toast({ title: "Error", description: err?.message || "Failed to update sermon", variant: "destructive" });
     }
   };
 
@@ -67,9 +67,9 @@ export default function AdminDashboard() {
     try {
       await deleteMutation.mutateAsync(id);
       toast({ title: "Success", description: "Sermon deleted successfully" });
-      refetch();
-    } catch (err) {
-      toast({ title: "Error", description: "Failed to delete sermon", variant: "destructive" });
+      await refetch();
+    } catch (err: any) {
+      toast({ title: "Error", description: err?.message || "Failed to delete sermon", variant: "destructive" });
     }
   };
 
