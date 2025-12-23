@@ -83,8 +83,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)"],
-        serif: ["var(--font-serif)"],
+        sans: ['"DM Sans"', '"Inter"', "sans-serif"],
+        sinhala: ['"Noto Sans Sinhala"', "sans-serif"],
+        display: ['"Playfair Display"', "serif"],
         mono: ["var(--font-mono)"],
       },
       keyframes: {
