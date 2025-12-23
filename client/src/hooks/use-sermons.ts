@@ -38,9 +38,15 @@ export function useCreateSermon() {
   return useMutation({
     mutationFn: async (data: CreateSermonRequest) => {
       const validated = api.sermons.create.input.parse(data);
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      const token = typeof window !== 'undefined' ? localStorage.getItem('admin-token') : null;
+      if (token) {
+        headers['X-Admin-Token'] = token;
+      }
+      
       const res = await fetch(api.sermons.create.path, {
         method: api.sermons.create.method,
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(validated),
         credentials: "include",
       });
@@ -68,9 +74,15 @@ export function useUpdateSermon() {
       const validated = api.sermons.update.input.parse(updates);
       const url = buildUrl(api.sermons.update.path, { id });
       
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      const token = typeof window !== 'undefined' ? localStorage.getItem('admin-token') : null;
+      if (token) {
+        headers['X-Admin-Token'] = token;
+      }
+      
       const res = await fetch(url, {
         method: api.sermons.update.method,
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(validated),
         credentials: "include",
       });
@@ -94,8 +106,15 @@ export function useDeleteSermon() {
   return useMutation({
     mutationFn: async (id: number) => {
       const url = buildUrl(api.sermons.delete.path, { id });
+      const headers: Record<string, string> = {};
+      const token = typeof window !== 'undefined' ? localStorage.getItem('admin-token') : null;
+      if (token) {
+        headers['X-Admin-Token'] = token;
+      }
+      
       const res = await fetch(url, { 
-        method: api.sermons.delete.method, 
+        method: api.sermons.delete.method,
+        headers,
         credentials: "include" 
       });
       
