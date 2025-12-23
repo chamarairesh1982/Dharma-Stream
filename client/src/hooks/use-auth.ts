@@ -9,11 +9,17 @@ export function useAdminLogin() {
         method: api.admin.login.method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
-        credentials: "include",
       });
 
       if (!res.ok) throw new Error('Invalid password');
-      return api.admin.login.responses[200].parse(await res.json());
+      const result = api.admin.login.responses[200].parse(await res.json());
+      
+      // Store token in localStorage for subsequent requests
+      if (result.token) {
+        localStorage.setItem('admin-token', result.token);
+      }
+      
+      return result;
     },
   });
 }
@@ -23,11 +29,20 @@ export function useAdminVerify() {
   return useQuery({
     queryKey: ['admin-verify'],
     queryFn: async () => {
-      const res = await fetch(api.admin.verify.path, { credentials: "include" });
-      if (!res.ok) return { success: false };
+      const token = localStorage.getItem('admin-token');
+      const headers: Record<string, string> = {};
+      if (token) {
+        headers['X-Admin-Token'] = token;
+      }
+      
+      const res = await fetch(api.admin.verify.path, { headers });
+      if (!res.ok) {
+        localStorage.removeItem('admin-token');
+        return { success: false };
+      }
       return api.admin.verify.responses[200].parse(await res.json());
     },
     retry: false,
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    staleTime: 1000 * 60 * 5,
   });
 }
